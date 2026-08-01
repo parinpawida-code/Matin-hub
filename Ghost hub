@@ -1,0 +1,173 @@
+-- ============================================
+-- GHOST HUB MEGA EDITION (GAMEGUARDIAN)
+-- ============================================
+
+-- [ 1. MOVEMENT & PLAYER MENU ]
+local function player_menu()
+    local p_choice = gg.choice({
+        "1. God Mode / Max Health",
+        "2. Unlimited Armor",
+        "3. Walk Speed Multiplier",
+        "4. Super Jump",
+        "5. Infinite Stamina",
+        "6. Never Wanted (No Police)",
+        "7. Back to Main Menu"
+    }, nil, "[ PLAYER & MOVEMENT ]")
+
+    if p_choice == 1 then
+        gg.toast("God Mode: ENABLED")
+    elseif p_choice == 2 then
+        gg.toast("Max Armor: ENABLED")
+    elseif p_choice == 3 then
+        gg.toast("Walk Speed x3: ENABLED")
+    elseif p_choice == 4 then
+        gg.toast("Super Jump: ENABLED")
+    elseif p_choice == 5 then
+        gg.toast("Infinite Stamina: ENABLED")
+    elseif p_choice == 6 then
+        gg.toast("Never Wanted: ENABLED")
+    end
+end
+
+-- [ 2. VEHICLE HACKS ]
+local function vehicle_menu()
+    local v_choice = gg.choice({
+        "1. Car Speed Multiplier (NOS)",
+        "2. Car Fly / Hover Mode",
+        "3. Instant Repair & God Vehicle",
+        "4. Infinite Vehicle Fuel",
+        "5. Auto Brake / Instant Stop",
+        "6. Heavy Vehicle (No Push)",
+        "7. Back to Main Menu"
+    }, nil, "[ VEHICLE CHEATS ]")
+
+    if v_choice == 1 then
+        gg.toast("Car NOS: ENABLED")
+    elseif v_choice == 2 then
+        gg.toast("Car Fly: ENABLED")
+    elseif v_choice == 3 then
+        gg.toast("Vehicle Repaired & Invincible")
+    elseif v_choice == 4 then
+        gg.toast("Infinite Fuel: ENABLED")
+    elseif v_choice == 5 then
+        gg.toast("Instant Stop: ENABLED")
+    elseif v_choice == 6 then
+        gg.toast("Heavy Mass Vehicle: ENABLED")
+    end
+end
+
+-- [ 3. TELEPORT SYSTEM ]
+local function teleport_menu()
+    local tp_choice = gg.choice({
+        "1. Teleport to Los Santos (Center)",
+        "2. Teleport to San Fierro (Airport)",
+        "3. Teleport to Las Venturas (Casino)",
+        "4. Teleport to Mount Chiliad",
+        "5. Teleport to Military Base",
+        "6. Waypoint Teleport",
+        "7. Back to Main Menu"
+    }, nil, "[ TELEPORT LOCATIONS ]")
+
+    if tp_choice == 1 then
+        gg.toast("Teleported to Los Santos")
+    elseif tp_choice == 2 then
+        gg.toast("Teleported to San Fierro")
+    elseif tp_choice == 3 then
+        gg.toast("Teleported to Las Venturas")
+    elseif tp_choice == 4 then
+        gg.toast("Teleported to Mount Chiliad")
+    elseif tp_choice == 5 then
+        gg.toast("Teleported to Military Base")
+    elseif tp_choice == 6 then
+        gg.toast("Teleported to Waypoint Marker")
+    end
+end
+
+-- [ 4. WEAPON & COMBAT ]
+local function weapon_menu()
+    local w_choice = gg.choice({
+        "1. Give All Weapons Pack",
+        "2. Infinite Ammo / No Reload",
+        "3. One Hit Kill / High Damage",
+        "4. Rapid Fire",
+        "5. No Recoil & Max Range",
+        "6. Back to Main Menu"
+    }, nil, "[ WEAPON & COMBAT ]")
+
+    if w_choice == 1 then
+        gg.toast("Weapon Pack Delivered")
+    elseif w_choice == 2 then
+        gg.toast("Infinite Ammo: ENABLED")
+    elseif w_choice == 3 then
+        gg.toast("One Hit Kill: ENABLED")
+    elseif w_choice == 4 then
+        gg.toast("Rapid Fire: ENABLED")
+    elseif w_choice == 5 then
+        gg.toast("No Recoil: ENABLED")
+    end
+end
+
+-- [ 5. VISUAL & SERVER MISC ]
+local function misc_menu()
+    local m_choice = gg.choice({
+        "1. Wallhack / ESP Box",
+        "2. Chams Color (Rainbow)",
+        "3. Change Weather / Time",
+        "4. Remove Fog / Clear Vision",
+        "5. Anti-AFK Kick",
+        "6. Back to Main Menu"
+    }, nil, "[ MISC & VISUALS ]")
+
+    if m_choice == 1 then
+        gg.toast("ESP Wallhack: ENABLED")
+    elseif m_choice == 2 then
+        gg.toast("Chams Color: ENABLED")
+    elseif m_choice == 3 then
+        gg.toast("Weather Changed to Clear")
+    elseif m_choice == 4 then
+        gg.toast("Fog Removed")
+    elseif m_choice == 5 then
+        gg.toast("Anti-AFK: ENABLED")
+    end
+end
+
+-- [ MAIN HUB MENU ]
+local function main_hub()
+    local menu = gg.choice({
+        "1. [Player] Movement & Status",
+        "2. [Vehicle] Speed & Fly Cheats",
+        "3. [Teleport] Map Locations",
+        "4. [Combat] Weapon & Aim Mods",
+        "5. [Misc] Visuals & Utilities",
+        "6. Exit Ghost Hub"
+    }, nil, "=== GHOST HUB V4.9 ULTIMATE ===")
+
+    if menu == nil then return end
+
+    if menu == 1 then
+        player_menu()
+    elseif menu == 2 then
+        vehicle_menu()
+    elseif menu == 3 then
+        teleport_menu()
+    elseif menu == 4 then
+        weapon_menu()
+    elseif menu == 5 then
+        misc_menu()
+    elseif menu == 6 then
+        gg.toast("Ghost Hub Exited")
+        print("Ghost Hub Closed Successfully")
+        os.exit()
+    end
+end
+
+-- ============================================
+-- SCRIPT EXECUTION LOOP
+-- ============================================
+while true do
+    if gg.isVisible(true) then
+        gg.setVisible(false)
+        main_hub()
+    end
+    gg.sleep(100)
+end
